@@ -169,7 +169,7 @@ check-maven.py[TV6S]: F:检查本地 Maven 变体、产物可读性、JVM 字节
 check-public-maven.py[TV6M]: F:核对精确发布提交对应的公开 Maven 变体、元数据和制品内容 | R:code:scripts/ci-release.sh | A:audit,ready_state | S:绑定完整 commit，独立消费者验收另行执行
 ci-build-kuikly-render.sh[OV6T]: F:从源码或精确 Git Tag 编译 iOS Renderer 和指定的 Module Pod | R:code:scripts/build.sh,code:GycMediaKuikly.podspec | A:- | S:-
 ci-java.security[FV3T]: F:设置 CI DNS 正向缓存期限，禁用负向缓存 | R:code:scripts/ci-repositories.gradle | A:- | S:-
-ci-release.sh[OV7T]: F:按不可变发布 Tag 装入冻结 Maven 归档，再核验公开制品 | R:code:jitpack-install.sh,code:scripts/check-public-maven.py | A:VERSION | S:发布源以 Tag commit 为准
+ci-release.sh[OV7T]: F:按不可变发布 Tag 装入冻结 Maven 归档，并用同一版本产物清单校验本地归档和公网制品 | R:code:jitpack-install.sh,code:scripts/check-maven.py,code:scripts/check-public-maven.py | A:VERSION | S:发布源以 Tag commit 为准；从 1.0.2 起需校验独立的 media-cinterop-ohosarm64 坐标
 ci-repositories.gradle[FV5T]: F:按环境设置 Gradle 缓存与依赖 DNS 预热，确保行为测试实际执行 | R:code:scripts/build.sh,code:settings.gradle.kts | A:- | S:-
 jitpack-metadata.py[OV8S]: F:规范 JitPack 元数据并将 OHOS 缩略图 cinterop 发布成独立同版本依赖 | R:code:scripts/test-jitpack-metadata.py,code:scripts/package-maven.sh | A:normalize,image_thumbnail_publication | S:验证两个原 KLIB 的摘要与 ABI，保留二进制字节和真实 transitive 关系，避免 classifier URL 冲突
 package-maven.sh[OV6T]: F:运行 Gradle Maven 发布、元数据规范化与归档，输出版本候选 | R:code:release-pack.py,code:scripts/jitpack-metadata.py | A:VERSION | S:-
