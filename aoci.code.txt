@@ -8,7 +8,7 @@ CHANGELOG.md[SV4T]: F:按各渠道保存媒体组件版本变更及旧发布情�
 GycMediaKuikly.podspec[FV6T]: F:声明独立 iOS CocoaPods Kuikly 接收端及 Renderer 版本范围 | R:code:Package.swift,code:README.md | A:GycMediaKuikly/Kuikly | S:从 native 版本标签解析，iOS 14 起步；pod 不声明 Swift 基础产品
 LICENSE[SS2M]: F:提供自有媒体源码的 Apache 2.0 分发许可 | R:- | A:- | S:-
 Package.swift[FV5T]: F:提供 iOS 14+ Swift Package 基础媒体库 GycMedia | R:code:GycMediaKuikly.podspec,code:iosApp/KmpMediaBridge.swift | A:GycMedia | S:-
-README.md[SG7S]: F:提供媒体原始文件和图像能力入口、三端宿主接线、安装坐标与验证导航 | R:code:docs/功能与平台差异.md,code:docs/接入指南.md,code:CHANGELOG.md | A:ImagePickerPlatform,ImageSavePlatform | S:宿主管理文件租约与上传；原生系统 Picker 由平台退出
+README.md[SG7S]: F:介绍媒体原始文件、图像能力、宿主接线与各渠道安装 | R:code:docs/功能与平台差异.md,code:docs/接入指南.md,code:CHANGELOG.md | A:ImagePickerPlatform,ImageSavePlatform | S:Harmony HAR 1.1.1最低API20并独立分版；宿主管理文件租约，系统Picker由平台退出
 VALIDATION.md[SV4T]: F:保存 0.1.1 Picker 和 0.1.2 构建、制品与远程消费证据 | R:code:README.md,code:docs/开发与验证.md | A:- | S:-
 build.gradle.kts[FV5T]: F:统一 KMP/Android 插件和 Maven 发布坐标、版本及许可 | R:code:gradle/libs.versions.toml,code:media-core/build.gradle.kts,code:media-kuikly/build.gradle.kts | A:GROUP,VERSION | S:-
 gradle.properties[FV3T]: F:配置 Gradle 堆、UTF-8、AndroidX 与非传递 R | R:- | A:- | S:-
@@ -22,11 +22,11 @@ settings.gradle.kts[FV5T]: F:声明原生 KMP 插件仓库、Kuikly 依赖镜像
 ===/Users/guoyang/.codex/worktrees/aoci-media/media/docs/===
 0.1.4远程发布验收.md[SV4T]: F:记录旧版 Android/iOS 主线程 owner 修复及 Maven 预发行、实际消费证明 | R:code:docs/功能与平台差异.md | A:- | S:-
 0.1.5发布验收.md[SV4T]: F:记录 0.1.5 的 Picker 修正、截断图像测试和精确渠道交付证据 | R:code:docs/完整源码审查.md | A:- | S:-
-功能与平台差异.md[SU7S]: F:记录原始文件选择、有界缩略图、旧图像 API 和三端能力矩阵 | R:code:README.md,code:docs/接入指南.md,code:docs/开发与验证.md | A:- | S:旧图像原图和输出各自32MiB；原始文件另有数量和逐文件限额，宿主按结果合同释放 lease
+功能与平台差异.md[SU7S]: F:记录原始文件选择、有界缩略图、旧图像API和三端能力矩阵 | R:code:README.md,code:docs/接入指南.md,code:docs/开发与验证.md | A:- | S:原图和输出分别限32MiB，raw文件另有数量和逐文件限额；宿主释放lease，HAR最低API20
 发布验收-0.1.3.md[SV4T]: F:记录 0.1.3 HarmonyOS HAR 的制品摘要和独立安装编译，注明 OHPM 状态 | R:code:VALIDATION.md | A:- | S:-
 完整源码审查.md[SQ5S]: F:记录历史完整源码检查、格式边界修复、iOS/原生消费及验证范围 | R:code:docs/0.1.5发布验收.md,code:docs/功能与平台差异.md | A:- | S:-
 开发与验证.md[SV6T]: F:记录各平台编译、原始文件和媒体定向测试、原生渠道及独立消费命令 | R:code:scripts/build.sh,code:docs/功能与平台差异.md | A:- | S:-
-接入指南.md[SU7S]: F:说明三端 picker、文件 lease、Kuikly Native Module 及缩略图的宿主接线 | R:code:README.md,code:docs/功能与平台差异.md | A:- | S:宿主随结束或取消释放临时文件；业务方不能把临时 URI 当永久资产
+接入指南.md[SU7S]: F:说明三端Picker、文件租约、Kuikly原生接线与缩略图消费 | R:code:README.md,code:docs/功能与平台差异.md | A:- | S:宿主按结束或取消释放临时文件，临时URI不可当永久资产；Harmony HAR 1.1.1最低API20
 跨端行为候选.md[SU4T]: F:记录 0.1.6 各平台 dispose、图像限额、编码兼容及历史候选验收 | R:code:docs/功能与平台差异.md | A:- | S:-
 
 ===/Users/guoyang/.codex/worktrees/aoci-media/media/gradle/===
@@ -135,7 +135,7 @@ IosMediaModuleHandler.kt[IU6T]: F:将 iOS Native Module 的闭包请求接到当
 app.json5[FV3T]: F:声明 Harmony 工程应用标识、版本与应用资源引用 | R:code:ohos/build-profile.json5 | A:- | S:-
 
 ===/Users/guoyang/.codex/worktrees/aoci-media/media/ohos/===
-build-profile.json5[FV6T]: F:配置 MediaNative 模块和 HarmonyOS 目标及兼容 API 22 | R:code:ohos/media/build-profile.json5 | A:- | S:-
+build-profile.json5[FV6T]: F:配置MediaNative模块与HarmonyOS产品版本 | R:code:ohos/media/build-profile.json5 | A:MediaNative@default | S:目标6.0.2(22)，兼容6.0.0(20)
 hvigorfile.ts[FV3T]: F:注册根工程的 Hvigor appTasks | R:code:ohos/media/hvigorfile.ts | A:- | S:-
 oh-package.json5[FV3T]: F:声明 Harmony 根工程的 OHPM 模型及依赖配置 | R:code:ohos/media/oh-package.json5 | A:- | S:-
 
@@ -143,14 +143,14 @@ oh-package.json5[FV3T]: F:声明 Harmony 根工程的 OHPM 模型及依赖配置
 hvigor-config.json5[FV3T]: F:声明工程 Hvigor 模型和基本执行配置 | R:code:ohos/hvigorfile.ts | A:- | S:-
 
 ===/Users/guoyang/.codex/worktrees/aoci-media/media/ohos/media/===
-CHANGELOG.md[SV4T]: F:保存 Harmony 渠道版本与 raw 文件租约的 1.1.0 接入变更 | R:code:ohos/media/oh-package.json5,code:docs/接入指南.md | A:- | S:-
+CHANGELOG.md[SV4T]: F:记录独立Harmony HAR版本、最低兼容API及原始文件租约演进 | R:code:ohos/media/oh-package.json5,code:docs/接入指南.md | A:- | S:-
 Index.ets[EU6T]: F:导出图片 Module 及原始文件选择器、请求和租约回执 | R:code:ohos/media/src/main/ets/MediaModule.ets,code:ohos/media/src/main/ets/MediaFilePicker.ets | A:- | S:-
 LICENSE[SS2M]: F:随 HAR 分发 Apache 2.0 许可 | R:code:ohos/media/oh-package.json5 | A:- | S:-
-README.md[SU5T]: F:介绍私有 OHPM 精确版本、API22 和 Kuikly Module 注册入口 | R:code:ohos/media/Index.ets,code:ohos/media/oh-package.json5 | A:- | S:-
+README.md[SU5T]: F:介绍API20兼容HAR精确安装、媒体能力和Kuikly注册 | R:code:ohos/media/Index.ets,code:ohos/media/oh-package.json5 | A:- | S:独立的1.1.1私有OHPM候选，以发行和精确消费回执判定状态
 build-profile.json5[FV3T]: F:声明 stageMode HAR 及 HarmonyOS 默认目标 | R:code:ohos/build-profile.json5 | A:- | S:-
 hvigorfile.ts[FV3T]: F:为 MediaNative 注册 Hvigor harTasks | R:code:ohos/hvigorfile.ts | A:- | S:-
 oh-package-lock.json5[FV5T]: F:固定 OHPM Renderer 解析到 2.30.0 和 libkuikly.so 的传递来源 | R:code:ohos/media/oh-package.json5 | A:- | S:生成文件，随真实安装结果重新生成
-oh-package.json5[FV6T]: F:定义 @gycrosskit/media 1.1.0、ArkTS 入口及 Kuikly Renderer 范围 | R:code:ohos/media/Index.ets,code:ohos/media/oh-package-lock.json5 | A:@gycrosskit/media | S:声明 ^2.29.1，与锁定的实际安装版本分别核对
+oh-package.json5[FV6T]: F:定义媒体HAR 1.1.1、ArkTS导出和Renderer依赖 | R:code:ohos/media/Index.ets,code:ohos/media/oh-package-lock.json5 | A:@gycrosskit/media | S:包版本独立于Maven与Swift，Renderer声明^2.29.1并按锁文件实际版本消费
 
 ===/Users/guoyang/.codex/worktrees/aoci-media/media/ohos/media/src/main/ets/===
 MediaFilePicker.ets[IU9M]: F:按 MIME 和 capture 策略分派 OHOS 相册、相机和文件选择并返回原始 URI、元数据 | R:code:ohos/media/src/main/ets/MediaModule.ets,code:ohos/media/test/file-picker.test.cjs | A:MediaFilePicker.select,MediaFilePicker.revoke | S:默认10个且逐文件50MiB；request.valid 约束交付，清原生描述符和本次临时文件
@@ -169,7 +169,7 @@ check-maven.py[TV6S]: F:检查本地 Maven 变体、产物可读性、JVM 字节
 check-public-maven.py[TV6M]: F:核对精确发布提交对应的公开 Maven 变体、元数据和制品内容 | R:code:scripts/ci-release.sh | A:audit,ready_state | S:绑定完整 commit，独立消费者验收另行执行
 ci-build-kuikly-render.sh[OV6T]: F:从源码或精确 Git Tag 编译 iOS Renderer 和指定的 Module Pod | R:code:scripts/build.sh,code:GycMediaKuikly.podspec | A:- | S:-
 ci-java.security[FV3T]: F:设置 CI DNS 正向缓存期限，禁用负向缓存 | R:code:scripts/ci-repositories.gradle | A:- | S:-
-ci-release.sh[OV7T]: F:按不可变发布 Tag 装入冻结 Maven 归档，再核验公开制品 | R:code:jitpack-install.sh,code:scripts/check-public-maven.py | A:VERSION | S:发布源以 Tag commit 为准
+ci-release.sh[OV7T]: F:按不可变发布 Tag 装入冻结 Maven 归档，并用同一版本产物清单校验本地归档和公网制品 | R:code:jitpack-install.sh,code:scripts/check-maven.py,code:scripts/check-public-maven.py | A:VERSION | S:发布源以 Tag commit 为准；从 1.0.2 起需校验独立的 media-cinterop-ohosarm64 坐标
 ci-repositories.gradle[FV5T]: F:按环境设置 Gradle 缓存与依赖 DNS 预热，确保行为测试实际执行 | R:code:scripts/build.sh,code:settings.gradle.kts | A:- | S:-
 jitpack-metadata.py[OV8S]: F:规范 JitPack 元数据并将 OHOS 缩略图 cinterop 发布成独立同版本依赖 | R:code:scripts/test-jitpack-metadata.py,code:scripts/package-maven.sh | A:normalize,image_thumbnail_publication | S:验证两个原 KLIB 的摘要与 ABI，保留二进制字节和真实 transitive 关系，避免 classifier URL 冲突
 package-maven.sh[OV6T]: F:运行 Gradle Maven 发布、元数据规范化与归档，输出版本候选 | R:code:release-pack.py,code:scripts/jitpack-metadata.py | A:VERSION | S:-

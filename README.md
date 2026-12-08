@@ -2,7 +2,7 @@
 
 新版 Maven 发布由 Jenkins 生成同版本归档、`source-receipt.json` 和 `SHA256SUMS`。JitPack 核对标签来源、归档尺寸和摘要后安装同一份制品。历史发布按原版本 Tag 复验。
 
-> 版本 `1.1.0`：Maven、Swift Package `GycMedia`（`native-1.1.0`）与私有 OHPM（`1.1.0`）。各渠道发布与精确远程消费状态以对应 Release 为准，设备验收单独记录。
+> Maven 与 Swift Package `GycMedia` 为 `1.1.0`（`native-1.1.0`），API 20 兼容 HAR／私有 OHPM 候选为 `1.1.1`。各渠道发布与精确远程消费状态以对应 Release 为准，设备验收单独记录。
 
 Kuikly 由宿主统一选择版本；组件构建基线、允许范围及消费验证边界见[功能与平台差异](docs/功能与平台差异.md#kuikly-版本与宿主选择)。
 
@@ -20,7 +20,7 @@ Kuikly 由宿主统一选择版本；组件构建基线、允许范围及消费�
 | --- | --- | --- |
 | Android | KMP `media-core` 原生实现 | API 24+，`ComponentActivity` |
 | iOS | KMP + Swift bridge，或 Swift Package `GycMedia` | iOS 14+，Swift tools 5.9 |
-| HarmonyOS | `media-kuikly` + `@gycrosskit/media` HAR | 当前 HAR 的 target/compatible SDK 均为 API 22 |
+| HarmonyOS | `media-kuikly` + `@gycrosskit/media` HAR | HAR 目标 API 22，最低兼容 API 20 |
 
 KMP 使用 Kotlin `2.2.21-1.0.0`、coroutines `1.10.2-1.0.0`，Kuikly 使用 `2.29.1-2.0.21-ohos`；OHOS 宿主需匹配工具链。
 
@@ -61,10 +61,10 @@ ohosArm64Main.dependencies {
 
 SPM 在 Xcode 的 Package Dependencies 使用 `https://github.com/gycrosskit/media.git`，产品 `GycMedia`，固定精确 tag `native-1.1.0`。KMP 不自动导入该 Swift Package，桥接步骤见接入指南。
 
-HarmonyOS 原生包从私有 OHPM 安装精确版本 `1.1.0`：
+HarmonyOS 原生包候选 `1.1.1` 在私有 OHPM 发布后按精确版本安装。
 
 ```sh
-ohpm install @gycrosskit/media@1.1.0
+ohpm install @gycrosskit/media@1.1.1
 ```
 
 ## 最小使用
