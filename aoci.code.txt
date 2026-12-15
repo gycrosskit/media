@@ -3,7 +3,7 @@
 ===/Users/guoyang/.codex/worktrees/aoci-media/media/===
 .gitattributes[FC3T]: F:规范文本检出为 LF，使 AOCI 字节基线跨平台可重现 | R:- | A:- | S:-
 .gitignore[FC3T]: F:排除本地构建和 OHOS 缓存、HAR、Jenkins 诊断与本机 MCP | R:- | A:- | S:-
-AGENTS.md[SG6S]: F:记录媒体组件评审边界和 AOCI 认知维护流程 | R:code:README.md | A:aoci_rules,aoci_overview,aoci_maintain | S:关注 Picker owner、新旧请求隔离、主线程与 IO、暂存文件清理及输入输出限额
+AGENTS.md[SG6T]: F:限定媒体组件自动 PR 评审范围，说明专项审查、授权修复和 AOCI 索引维护 | R:code:README.md | A:aoci_rules,aoci_overview,aoci_maintain | S:核对 Picker 的请求归属和迟到回调，旧请求清理不得撤销重入后的选择或保存
 CHANGELOG.md[SV4T]: F:按各渠道保存媒体组件版本变更及旧发布情况 | R:code:README.md,code:docs/功能与平台差异.md | A:- | S:-
 GycMediaKuikly.podspec[FV6T]: F:声明独立 iOS CocoaPods Kuikly 接收端及 Renderer 版本范围 | R:code:Package.swift,code:README.md | A:GycMediaKuikly/Kuikly | S:从 native 版本标签解析，iOS 14 起步；pod 不声明 Swift 基础产品
 LICENSE[SS2M]: F:提供自有媒体源码的 Apache 2.0 分发许可 | R:- | A:- | S:-
